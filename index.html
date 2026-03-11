@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GymSync — Shared Training Calendar</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">GymSync</span>
+      </div>
+      <div class="header-meta">
+        <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+        <span id="current-month-label" class="month-label"></span>
+      </div>
+      <div class="header-actions">
+        <button id="prev-month" class="nav-btn">‹</button>
+        <button id="next-month" class="nav-btn">›</button>
+        <button id="today-btn" class="today-btn">Today</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LEGEND -->
+  <div class="legend-bar">
+    <span class="legend-item"><span class="dot dot-workout"></span>Workout</span>
+    <span class="legend-item"><span class="dot dot-rest"></span>Rest Day</span>
+    <span class="legend-item"><span class="dot dot-nutrition"></span>Nutrition logged</span>
+    <span class="legend-item"><span class="dot dot-today"></span>Today</span>
+  </div>
+
+  <!-- CALENDAR GRID -->
+  <main class="calendar-wrap">
+    <div class="day-labels">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    <div id="calendar-grid" class="calendar-grid"></div>
+  </main>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat">
+      <span class="stat-num" id="stat-workouts">0</span>
+      <span class="stat-label">Workouts this month</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-streak">0</span>
+      <span class="stat-label">Day streak</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-nutrition">0</span>
+      <span class="stat-label">Nutrition logs</span>
+    </div>
+  </div>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-date-label" id="modal-date-label"></div>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button id="modal-close" class="modal-close">✕</button>
+      </div>
+
+      <!-- TABS -->
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="workout">💪 Workout</button>
+        <button class="tab-btn" data-tab="nutrition">🥗 Nutrition</button>
+      </div>
+
+      <!-- WORKOUT TAB -->
+      <div id="tab-workout" class="tab-content">
+        <div class="field-group">
+          <label>Day Type</label>
+          <div class="type-toggle">
+            <button class="type-btn active" data-type="workout">💪 Workout</button>
+            <button class="type-btn" data-type="rest">😴 Rest Day</button>
+            <button class="type-btn" data-type="cardio">🏃 Cardio</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="workout-title">Session Title</label>
+          <input type="text" id="workout-title" placeholder="e.g. Push Day — Chest & Shoulders" />
+        </div>
+
+        <div class="field-group">
+          <label>Exercises</label>
+          <div id="exercises-list"></div>
+          <button id="add-exercise" class="add-row-btn">+ Add Exercise</button>
+        </div>
+
+        <div class="field-group">
+          <label for="workout-notes">Notes / Coach Feedback</label>
+          <textarea id="workout-notes" rows="3" placeholder="How did the session feel? Any PRs? Notes for your trainer..."></textarea>
+        </div>
+      </div>
+
+      <!-- NUTRITION TAB -->
+      <div id="tab-nutrition" class="tab-content hidden">
+        <div class="field-group">
+          <label>Meals</label>
+          <div id="meals-list"></div>
+          <button id="add-meal" class="add-row-btn">+ Add Meal</button>
+        </div>
+
+        <div class="macros-row">
+          <div class="field-group">
+            <label for="calories">Calories</label>
+            <input type="number" id="calories" placeholder="kcal" />
+          </div>
+          <div class="field-group">
+            <label for="protein">Protein (g)</label>
+            <input type="number" id="protein" placeholder="g" />
+          </div>
+          <div class="field-group">
+            <label for="carbs">Carbs (g)</label>
+            <input type="number" id="carbs" placeholder="g" />
+          </div>
+          <div class="field-group">
+            <label for="fats">Fats (g)</label>
+            <input type="number" id="fats" placeholder="g" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="nutrition-notes">Nutrition Notes</label>
+          <textarea id="nutrition-notes" rows="2" placeholder="Any notes on your diet today..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="delete-entry" class="btn-delete">Delete Entry</button>
+        <div class="footer-right">
+          <button id="modal-cancel" class="btn-cancel">Cancel</button>
+          <button id="modal-save" class="btn-save">Save & Sync ⚡</button>
+        </div>
+      </div>
+
+      <div id="save-status" class="save-status hidden"></div>
+    </div>
+  </div>
+
+  <!-- SETUP BANNER (shown when Firebase not configured) -->
+  <div id="setup-banner" class="setup-banner hidden">
+    <div class="setup-inner">
+      <h3>🔧 Connect Firebase for Real-Time Sync</h3>
+      <p>To share your calendar with your trainer in real time, add your Firebase config in <code>app.js</code>. See <code>README.md</code> for setup instructions.</p>
+      <p style="opacity:0.6;font-size:13px;">Until then, data is saved locally in your browser.</p>
+      <button onclick="document.getElementById('setup-banner').classList.add('hidden')" class="btn-dismiss">Got it</button>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
