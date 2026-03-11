@@ -10,12 +10,12 @@
 // Paste your Firebase project config here.
 // Get it from: Firebase Console → Project Settings → Your apps
 const FIREBASE_CONFIG = {
-  apiKey:            "YOUR_API_KEY",
-  authDomain:        "YOUR_PROJECT.firebaseapp.com",
-  projectId:         "YOUR_PROJECT_ID",
-  storageBucket:     "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId:             "YOUR_APP_ID"
+  apiKey: "AIzaSyBS6rs2RrHQDG9O7SzLP-5YLlniOAB_whU",
+  authDomain: "gymcal-a1ce1.firebaseapp.com",
+  projectId: "gymcal-a1ce1",
+  storageBucket: "gymcal-a1ce1.firebasestorage.app",
+  messagingSenderId: "632782626944",
+  appId: "1:632782626944:web:68cef3a5f16191faffc665"
 };
 
 // ── DETECT IF FIREBASE IS CONFIGURED ─────────────────────────
